@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${document.title} + ' - LegalDoc'">Document Details - LegalDoc</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link th:href="@{/css/styles.css}" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" th:href="@{/}">LegalDoc</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" th:href="@{/documents}">Documents</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/documents/new}">Add Document</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/about}">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/help}">Help</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="h4 mb-1" th:text="${document.title}">Document Title</h1>
+            <p class="text-muted mb-0">
+                Review extracted clauses and risk level for this document.
+            </p>
+        </div>
+        <a class="btn btn-outline-secondary" th:href="@{/documents}">
+            <i class="bi bi-arrow-left me-1"></i> Back to Documents
+        </a>
+    </div>
+
+    <section class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 col-md-3">Type</dt>
+                        <dd class="col-sm-8 col-md-9" th:text="${document.docType} ?: 'Not specified'">NDA</dd>
+
+                        <dt class="col-sm-4 col-md-3">Party</dt>
+                        <dd class="col-sm-8 col-md-9" th:text="${document.partyName} ?: 'Not specified'">Company</dd>
+
+                        <dt class="col-sm-4 col-md-3">Created</dt>
+                        <dd class="col-sm-8 col-md-9"
+                            th:text="${#temporals.format(document.createdAt, 'dd MMM yyyy HH:mm')}">
+                            01 Jan 2025 10:00
+                        </dd>
+                    </dl>
+                </div>
+                <div class="col-md-4">
+                    <div class="border-start ps-3 mt-3 mt-md-0">
+                        <p class="text-muted mb-1 small text-uppercase">Risk Level</p>
+                        <div class="mb-2">
+                            <span th:switch="${document.riskLevel}">
+                                <span th:case="'LOW'" class="badge bg-success fs-6 px-3 py-2">LOW</span>
+                                <span th:case="'MEDIUM'" class="badge bg-warning text-dark fs-6 px-3 py-2">MEDIUM</span>
+                                <span th:case="'HIGH'" class="badge bg-danger fs-6 px-3 py-2">HIGH</span>
+                                <span th:case="*" class="badge bg-secondary fs-6 px-3 py-2">N/A</span>
+                            </span>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            Risk is based on the presence of Confidentiality, Termination, and Payment clauses.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card shadow-sm mb-4">
+        <div class="card-header bg-white">
+            <h2 class="h6 mb-0">Extracted Clauses</h2>
+        </div>
+        <div class="card-body table-responsive">
+            <div th:if="${#lists.isEmpty(clauses)}" class="text-muted py-3">
+                No clauses detected based on the current keyword rules.
+            </div>
+            <table class="table table-hover align-middle mb-0" th:if="${!#lists.isEmpty(clauses)}">
+                <thead class="table-light">
+                <tr>
+                    <th style="width: 15%;">Type</th>
+                    <th>Content</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="clause : ${clauses}">
+                    <td>
+                        <span class="badge bg-secondary text-uppercase"
+                              th:text="${clause.clauseType}">CONFIDENTIALITY</span>
+                    </td>
+                    <td th:text="${clause.content}">Clause content here...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h2 class="h6 mb-0">Full Document Text</h2>
+        </div>
+        <div class="card-body">
+            <details>
+                <summary class="mb-2">Show Full Document Text</summary>
+                <pre class="bg-light p-3 rounded small" style="white-space: pre-wrap;"
+                     th:text="${document.fullText}">Full document text...</pre>
+            </details>
+        </div>
+    </section>
+</main>
+
+<footer class="border-top py-3 mt-4">
+    <div class="container d-flex justify-content-between flex-wrap small text-muted">
+        <span>LegalDoc Organizer &mdash; Student Edition, 2025</span>
+        <span>Built with Java, Spring Boot, Thymeleaf &amp; Bootstrap</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
