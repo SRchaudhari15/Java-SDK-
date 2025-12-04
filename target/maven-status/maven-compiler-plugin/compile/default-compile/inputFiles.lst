@@ -1,10 +1,10 @@
-G:\cursorjava p\src\main\java\com\srushti\legaldoc\controller\DocumentController.java
-G:\cursorjava p\src\main\java\com\srushti\legaldoc\controller\HomeController.java
-G:\cursorjava p\src\main\java\com\srushti\legaldoc\dto\DocumentFormDto.java
-G:\cursorjava p\src\main\java\com\srushti\legaldoc\entity\Clause.java
-G:\cursorjava p\src\main\java\com\srushti\legaldoc\entity\Document.java
-G:\cursorjava p\src\main\java\com\srushti\legaldoc\LegalDocApplication.java
-G:\cursorjava p\src\main\java\com\srushti\legaldoc\repository\ClauseRepository.java
-G:\cursorjava p\src\main\java\com\srushti\legaldoc\repository\DocumentRepository.java
-G:\cursorjava p\src\main\java\com\srushti\legaldoc\service\ClauseExtractionService.java
-G:\cursorjava p\src\main\java\com\srushti\legaldoc\service\DocumentService.java
+G:\Java-Clg-Proj\src\main\java\com\srushti\legaldoc\controller\DocumentController.java
+G:\Java-Clg-Proj\src\main\java\com\srushti\legaldoc\controller\HomeController.java
+G:\Java-Clg-Proj\src\main\java\com\srushti\legaldoc\dto\DocumentFormDto.java
+G:\Java-Clg-Proj\src\main\java\com\srushti\legaldoc\entity\Clause.java
+G:\Java-Clg-Proj\src\main\java\com\srushti\legaldoc\entity\Document.java
+G:\Java-Clg-Proj\src\main\java\com\srushti\legaldoc\LegalDocApplication.java
+G:\Java-Clg-Proj\src\main\java\com\srushti\legaldoc\repository\ClauseRepository.java
+G:\Java-Clg-Proj\src\main\java\com\srushti\legaldoc\repository\DocumentRepository.java
+G:\Java-Clg-Proj\src\main\java\com\srushti\legaldoc\service\ClauseExtractionService.java
+G:\Java-Clg-Proj\src\main\java\com\srushti\legaldoc\service\DocumentService.java

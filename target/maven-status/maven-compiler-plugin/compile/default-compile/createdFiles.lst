@@ -1,0 +1,10 @@
+com\srushti\legaldoc\dto\DocumentFormDto.class
+com\srushti\legaldoc\entity\Clause.class
+com\srushti\legaldoc\repository\DocumentRepository.class
+com\srushti\legaldoc\controller\DocumentController.class
+com\srushti\legaldoc\service\DocumentService.class
+com\srushti\legaldoc\controller\HomeController.class
+com\srushti\legaldoc\entity\Document.class
+com\srushti\legaldoc\LegalDocApplication.class
+com\srushti\legaldoc\service\ClauseExtractionService.class
+com\srushti\legaldoc\repository\ClauseRepository.class
